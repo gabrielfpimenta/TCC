@@ -29,11 +29,11 @@ export default function Login({ buttonText = "Entrar" }) {
   const onSubmit = async (dataLogin) => {
     setLoading(true);
     try {
-      const response = await axios.get('http://localhost:8080/api/v1/Usuario');
+      const response = await axios.post('http://localhost:8080/api/v1/usuario');
       const usuarios = response.data;
 
       const usuarioEncontrado = usuarios.find(
-        (u) => 
+        (u) =>
           u.email.toLowerCase().trim() === dataLogin.email.toLowerCase().trim() &&
           u.senha === dataLogin.senha
       );
@@ -44,25 +44,25 @@ export default function Login({ buttonText = "Entrar" }) {
         return;
       }
 
-      if (usuarioEncontrado.statusUsuario === false){
+      if (usuarioEncontrado.statusUsuario === false) {
         toast.error('O usuario está inativo em nosso site, tente novamente mais tarde.');
         return;
       }
 
       const level = usuarioEncontrado.nivelAcesso || accessLevels.CLIENTE;
 
-   login({
-  id: usuarioEncontrado.id, // ← agora o id é salvo
-  email: usuarioEncontrado.email,
-  accessLevel: level
-});
+      login({
+        id: usuarioEncontrado.id, // ← agora o id é salvo
+        email: usuarioEncontrado.email,
+        accessLevel: level
+      });
 
-localStorage.setItem('userLevel', level);
-console.log("Usuário logado com sucesso:", {
-  id: usuarioEncontrado.id,
-  email: usuarioEncontrado.email,
-  accessLevel: level
-});
+      localStorage.setItem('userLevel', level);
+      console.log("Usuário logado com sucesso:", {
+        id: usuarioEncontrado.id,
+        email: usuarioEncontrado.email,
+        accessLevel: level
+      });
 
 
       navigate('/');
@@ -73,7 +73,7 @@ console.log("Usuário logado com sucesso:", {
       setLoading(false);
     }
   };
-  
+
 
   return (
     <div className="login-wrapper">

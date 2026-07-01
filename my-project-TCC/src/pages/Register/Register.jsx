@@ -34,13 +34,11 @@ export default function Register() {
   const onSubmit = async (data) => {
     try {
 
-const response = await axios.post('http://localhost:8080/api/v1/Usuario', {
+const response = await axios.post('http://localhost:8080/api/v1/usuario', {
   nome: data.name,
-  email: data.email,
-  senha: data.password,
+  username: data.email,
+  password: data.password,
   nivelAcesso: accessLevels.CLIENTE,  // String "CLIENTE", exato
-  dataCadastro: '2025-09-22T12:00:00', // sem o "Z" no final (sem timezone)
-  statusUsuario: true,
 });
 
 
